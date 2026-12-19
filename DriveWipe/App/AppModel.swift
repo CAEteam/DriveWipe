@@ -59,11 +59,25 @@ final class AppModel {
 
     var canEject: Bool { ejectTarget != nil && !isErasing && !isEjecting }
 
-    func start() { monitor.start() }
+    func start() {
+        #if DEBUG
+        if let scene = DemoMode.scene {
+            DemoMode.apply(scene, to: self)
+            return
+        }
+        #endif
+        monitor.start()
+    }
 
     func refresh() {
         guard !isBusy else { return }
         confirmedDriveID = nil
+        #if DEBUG
+        if monitor.isDemo {
+            monitor.startDemo(drives: DemoMode.drives)
+            return
+        }
+        #endif
         monitor.start()
     }
 
@@ -107,7 +121,11 @@ final class AppModel {
 
         let original = drive.fingerprint
         let monitor = monitor
-        let job = EraseJob(drive: drive, options: options) { isFirstStep in
+        var makeRunner: () -> EraseStepRunner = { DiskutilStepRunner() }
+        #if DEBUG
+        if monitor.isDemo { makeRunner = { SimulatedStepRunner() } }
+        #endif
+        let job = EraseJob(drive: drive, options: options, makeRunner: makeRunner) { isFirstStep in
             // Look the disk up again by name and make sure it's the same,
             // still-external drive the user confirmed.
             guard let now = monitor.freshDescription(bsdName: drive.id), monitor.isEligible(now) else {
@@ -138,6 +156,15 @@ final class AppModel {
         guard DriveFilter.isValidWholeDiskName(drive.id) else { return }
         isEjecting = true
         defer { isEjecting = false }
+        #if DEBUG
+        if monitor.isDemo {
+            try? await Task.sleep(for: .milliseconds(600))
+            monitor.removeDemoDrive(id: drive.id)
+            confirmedDriveID = nil
+            lastEjectedName = drive.displayName
+            return
+        }
+        #endif
         let result = await DiskUtil.run(["eject", "/dev/\(drive.id)"])
         if result.status == 0 {
             confirmedDriveID = nil

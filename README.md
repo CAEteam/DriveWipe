@@ -11,6 +11,13 @@
   · Free and open source · Requires macOS 15 or later
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
+    <img src="docs/screenshot-light.png" width="840" alt="Drive Wipe: a USB drive chosen in step 1, erase options in step 2, and Erase and Eject in step 3">
+  </picture>
+</p>
+
 ---
 
 Drive Wipe is a small, single-window Mac app with three steps, left to right:
@@ -60,6 +67,16 @@ xcodebuild -project DriveWipe.xcodeproj -scheme DriveWipe -destination 'platform
 ```
 
 The App Sandbox is off, because DiskArbitration and `diskutil` need direct disk access. That's why the app ships outside the Mac App Store.
+
+## Screenshots and demo mode
+
+Debug builds have a demo mode with two fake USB drives, a simulated erase and a simulated eject, so nothing can reach a real disk. Release builds don't include it.
+
+```sh
+open "build/Build/Products/Debug/Drive Wipe.app" --args -DemoScene options -DemoAppearance dark
+```
+
+Scenes: `choose`, `options`, `erasing`, `done`. CI runs `scripts/screenshots.sh`, which captures every scene in light and dark, and uploads them as the `screenshots` artifact. Running it on your own Mac needs UI automation turned on once: `automationmodetool enable-automationmode-without-authentication`.
 
 ## Releasing
 

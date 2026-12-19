@@ -48,7 +48,30 @@ targets:
         CODE_SIGN_IDENTITY: "-"
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Drive Wipe.app/Contents/MacOS/Drive Wipe"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  # Screenshot tests drive the app in demo mode. They have their own scheme
+  # so the regular test run stays unit-tests-only.
+  DriveWipeUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources: [DriveWipeUITests]
+    dependencies:
+      - target: DriveWipe
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.caeteam.drivewipe.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        TEST_TARGET_NAME: DriveWipe
 schemes:
+  DriveWipeScreenshots:
+    build:
+      targets:
+        DriveWipe: all
+        DriveWipeUITests: [test]
+    test:
+      config: Debug
+      targets: [DriveWipeUITests]
   DriveWipe:
     build:
       targets:

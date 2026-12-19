@@ -46,6 +46,9 @@ final class DriveMonitor {
 
     /// Reads a disk's description straight from macOS, bypassing the cache.
     func freshDescription(bsdName: String) -> DiskDescription? {
+        #if DEBUG
+        if isDemo { return drives.first { $0.id == bsdName }?.disk }
+        #endif
         guard let session = session ?? DASessionCreate(kCFAllocatorDefault),
               let disk = DADiskCreateFromBSDName(kCFAllocatorDefault, session, bsdName)
         else { return nil }
@@ -55,6 +58,24 @@ final class DriveMonitor {
     func isEligible(_ disk: DiskDescription) -> Bool {
         loadError == nil && DriveFilter.isEligible(disk, protectedWholeDisks: protectedDisks)
     }
+
+    #if DEBUG
+    /// Demo mode: show these drives instead of watching DiskArbitration.
+    @ObservationIgnored private(set) var isDemo = false
+
+    func startDemo(drives demoDrives: [Drive]) {
+        stop()
+        isDemo = true
+        loadError = nil
+        protectedDisks = ["disk0", "disk3"]
+        drives = demoDrives.filter { isEligible($0.disk) }
+    }
+
+    func removeDemoDrive(id: String) {
+        guard isDemo else { return }
+        drives.removeAll { $0.id == id }
+    }
+    #endif
 
     fileprivate func update(_ disk: DADisk) {
         guard let description = DiskDescription(disk: disk) else { return }
