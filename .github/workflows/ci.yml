@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Check the Xcode project matches project.yml
+        run: |
+          xcodegen generate
+          git diff --exit-code -- DriveWipe.xcodeproj \
+            || { echo "::error::DriveWipe.xcodeproj is out of date. Run 'xcodegen generate' and commit."; exit 1; }
+
+      - name: Build and run tests
+        run: |
+          set -o pipefail
+          xcodebuild -project DriveWipe.xcodeproj -scheme DriveWipe \
+            -destination 'platform=macOS' -derivedDataPath build test
