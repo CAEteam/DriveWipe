@@ -15,7 +15,7 @@ struct USBEraserApp: App {
                     model.start()
                 }
         }
-        .defaultSize(width: 540, height: 640)
+        .defaultSize(width: 1020, height: 600)
         .commands {
             CommandGroup(replacing: .newItem) {}
             CommandMenu("Drive") {
@@ -23,10 +23,10 @@ struct USBEraserApp: App {
                     .keyboardShortcut("e")
                     .disabled(!model.canEject)
                 Button("Erase…") { model.requestErase() }
-                    .keyboardShortcut(.delete, modifiers: .command)
+                    .keyboardShortcut("e", modifiers: [.command, .shift])
                     .disabled(!model.canErase)
                 Divider()
-                Button("Refresh") { model.refresh() }
+                Button("Rescan Drives") { model.refresh() }
                     .keyboardShortcut("r")
                     .disabled(model.isBusy)
             }

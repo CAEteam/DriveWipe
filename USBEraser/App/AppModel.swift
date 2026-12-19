@@ -13,6 +13,9 @@ final class AppModel {
     let monitor = DriveMonitor()
 
     var selectedID: String?
+    /// Step 1 is done once the user confirms a drive; steps 2 and 3 unlock.
+    private(set) var confirmedDriveID: String?
+    @ObservationIgnored private var confirmedFingerprint: DriveFingerprint?
     var options = EraseOptions()
     var job: EraseJob?
     var isConfirmingErase = false
@@ -28,8 +31,20 @@ final class AppModel {
     var isErasing: Bool { job?.isRunning ?? false }
     var isBusy: Bool { job != nil || isEjecting }
 
-    var canErase: Bool {
+    var confirmedDrive: Drive? {
+        guard let id = confirmedDriveID else { return nil }
+        return drives.first { $0.id == id }
+    }
+
+    var isDriveConfirmed: Bool { confirmedDrive != nil || job != nil }
+
+    var canConfirmDrive: Bool {
         guard let drive = selectedDrive else { return false }
+        return confirmedDriveID == nil && !isBusy && drive.disk.isWritable
+    }
+
+    var canErase: Bool {
+        guard let drive = confirmedDrive else { return false }
         return !isBusy && drive.disk.isWritable && options.nameProblem == nil
     }
 
@@ -39,7 +54,32 @@ final class AppModel {
 
     func refresh() {
         guard !isBusy else { return }
+        confirmedDriveID = nil
         monitor.start()
+    }
+
+    func confirmSelectedDrive() {
+        guard canConfirmDrive, let drive = selectedDrive else { return }
+        selectedID = drive.id
+        confirmedDriveID = drive.id
+        confirmedFingerprint = drive.fingerprint
+    }
+
+    func changeDrive() {
+        guard !isBusy else { return }
+        confirmedDriveID = nil
+    }
+
+    /// Keeps the selection valid and drops the confirmation if the drive
+    /// is unplugged or replaced. Called whenever the drive list changes.
+    func drivesDidChange() {
+        if !drives.contains(where: { $0.id == selectedID }) {
+            selectedID = drives.first?.id
+        }
+        guard job == nil, let id = confirmedDriveID else { return }
+        if drives.first(where: { $0.id == id })?.fingerprint != confirmedFingerprint {
+            confirmedDriveID = nil
+        }
     }
 
     func requestErase() {
@@ -49,7 +89,7 @@ final class AppModel {
 
     func confirmErase(of drive: Drive) {
         isConfirmingErase = false
-        guard canErase, drives.contains(drive) else { return }
+        guard canErase, drive == confirmedDrive else { return }
 
         let original = drive.fingerprint
         let monitor = monitor
@@ -70,6 +110,8 @@ final class AppModel {
     func finishJob() {
         guard !isErasing else { return }
         job = nil
+        // The drive has changed (new partition map), so start again at step 1.
+        confirmedDriveID = nil
     }
 
     func ejectSelected() {
