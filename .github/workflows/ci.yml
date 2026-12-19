@@ -32,11 +32,14 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
 
-      - name: Check the Xcode project matches project.yml
+      # CI always builds from a freshly generated project. A mismatch with the
+      # committed one is only a warning, since XcodeGen versions can differ.
+      - name: Generate the Xcode project
         run: |
+          xcodegen --version
           xcodegen generate
-          git diff --exit-code -- DriveWipe.xcodeproj \
-            || { echo "::error::DriveWipe.xcodeproj is out of date. Run 'xcodegen generate' and commit."; exit 1; }
+          git diff --quiet -- DriveWipe.xcodeproj \
+            || echo "::warning::DriveWipe.xcodeproj differs from project.yml. Run 'xcodegen generate' and commit."
 
       - name: Build and run tests
         run: |
