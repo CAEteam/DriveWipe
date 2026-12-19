@@ -1,6 +1,6 @@
 name: USBEraser
 options:
-  bundleIdPrefix: com.example
+  bundleIdPrefix: com.caeteam
   deploymentTarget:
     macOS: "15.0"
   createIntermediateGroups: true
@@ -20,7 +20,7 @@ targets:
       base:
         PRODUCT_NAME: USB Eraser
         PRODUCT_MODULE_NAME: USBEraser
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.USBEraser
+        PRODUCT_BUNDLE_IDENTIFIER: com.caeteam.usberaser
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: USB Eraser
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities

@@ -18,7 +18,7 @@ open USBEraser.xcodeproj
 Run the tests with `xcodebuild -scheme USBEraser -destination 'platform=macOS' test`.
 
 Requires macOS 15+. The App Sandbox is off (DiskArbitration and diskutil need it), so distribute
-with a Developer ID signature and notarization, not the Mac App Store. Set your own bundle ID in `project.yml`.
+with a Developer ID signature and notarization, not the Mac App Store.
 
 ## Limits
 
