@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: macos-latest
+    steps:
+      # actions/checkout can't fetch SHA-256 repositories yet, so check out by hand.
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY"
+          AUTH="$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q --depth=1 origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          git log -1 --oneline
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      # CI always builds from a freshly generated project. A mismatch with the
+      # committed one is only a warning, since XcodeGen versions can differ.
+      - name: Generate the Xcode project
+        run: |
+          xcodegen --version
+          xcodegen generate
+          git diff --quiet -- DriveWipe.xcodeproj \
+            || echo "::warning::DriveWipe.xcodeproj differs from project.yml. Run 'xcodegen generate' and commit."
+
+      - name: Build and run tests
+        run: |
+          set -o pipefail
+          xcodebuild -project DriveWipe.xcodeproj -scheme DriveWipe \
+            -destination 'platform=macOS' -derivedDataPath build test

@@ -1,0 +1,553 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09BAD58250B2BC1EE49546BC /* DiskUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D8891C2682FFD7236FA5EBA /* DiskUtil.swift */; };
+		2294A30E18DEE024B1255B85 /* DiskDescription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5944BC38E6F0DEB05A9DED5B /* DiskDescription.swift */; };
+		296CA7F10FCF01A749D181D6 /* DriveMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D67B09887769FACB44A0BFA /* DriveMonitor.swift */; };
+		38EFBA761C928D90E39F27FC /* DriveWipeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 800B5C9959116C108DB166AD /* DriveWipeApp.swift */; };
+		43AB8690B1E24075A1D05959 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFAABD11626DA80F507F0E4A /* ContentView.swift */; };
+		5584514A4FDA535122D09AAF /* DrivePane.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEE30E1C8DC5C29C192E993D /* DrivePane.swift */; };
+		573C0AF32DCF8774BC42F062 /* EraseJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64513DE683494BF241BBD02F /* EraseJob.swift */; };
+		57BD910D157B9C885BF627B3 /* StartupDisk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09CA39F3D84407044367D2EC /* StartupDisk.swift */; };
+		5F9AF2D154B2B2A56D0015BC /* DiskArbitration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 40B62C18AF2D6CCBB696F6D6 /* DiskArbitration.framework */; };
+		6648080A1A1E3BD185AF8F4C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3BA1826C57022477BF41C832 /* Assets.xcassets */; };
+		6A96F042375309AEBCB79D0D /* EraseOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B36C8597291CE53654886F94 /* EraseOptions.swift */; };
+		852039BEB8D6573F1A4AC0F6 /* DiskutilOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9600F89FBD70BE72734DC2C /* DiskutilOutput.swift */; };
+		9A9F169DACB0A156F080E4FC /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD05106E7360D4AA9CADBA6A /* AppModel.swift */; };
+		B4D8026FEDAEDC92406C2658 /* Drive.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE868F45B193D4EA601B81A7 /* Drive.swift */; };
+		B65F5838CA92D1C2BB349BBF /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E67BAAD52C6A2C216868038A /* IOKit.framework */; };
+		BEAE86CF306639A5AC6BCBF8 /* OptionsPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A9E8542767FEBC6759A27AB /* OptionsPane.swift */; };
+		C75786A6A5E979C523989824 /* DriveFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6873400CBAD4C774A9B741C4 /* DriveFilter.swift */; };
+		CA3F47303BE5BF3833D30CD7 /* ErasePane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A497665D2E84EFB4F9EBDA9 /* ErasePane.swift */; };
+		CB401927772B790C80B85B4C /* DriveFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 473034852BD6DCF7F7A820C2 /* DriveFilterTests.swift */; };
+		D4F31175454AFDFC87F69C97 /* EraseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92BA77F8934DB044EFF10664 /* EraseTests.swift */; };
+		ED933F09249FCD9EDA9C18B4 /* SleepAssertion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9614BEF158399596F66AD415 /* SleepAssertion.swift */; };
+		F9D3B7E39ECEF896AC9ECD12 /* ConfirmEraseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D042A8C449E894F5955361 /* ConfirmEraseView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B76DE269310E6B0951F612BB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5015883FE99049F5B78E8778 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 925F77BE2D850BE5E2DDCD23;
+			remoteInfo = DriveWipe;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		09CA39F3D84407044367D2EC /* StartupDisk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartupDisk.swift; sourceTree = "<group>"; };
+		1A497665D2E84EFB4F9EBDA9 /* ErasePane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErasePane.swift; sourceTree = "<group>"; };
+		1D67B09887769FACB44A0BFA /* DriveMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveMonitor.swift; sourceTree = "<group>"; };
+		37D042A8C449E894F5955361 /* ConfirmEraseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmEraseView.swift; sourceTree = "<group>"; };
+		3A9E8542767FEBC6759A27AB /* OptionsPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionsPane.swift; sourceTree = "<group>"; };
+		3BA1826C57022477BF41C832 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		40B62C18AF2D6CCBB696F6D6 /* DiskArbitration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = DiskArbitration.framework; path = System/Library/Frameworks/DiskArbitration.framework; sourceTree = SDKROOT; };
+		473034852BD6DCF7F7A820C2 /* DriveFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveFilterTests.swift; sourceTree = "<group>"; };
+		5944BC38E6F0DEB05A9DED5B /* DiskDescription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskDescription.swift; sourceTree = "<group>"; };
+		5CD08DB45BC0236240610B48 /* DriveWipeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DriveWipeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		64513DE683494BF241BBD02F /* EraseJob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EraseJob.swift; sourceTree = "<group>"; };
+		6873400CBAD4C774A9B741C4 /* DriveFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveFilter.swift; sourceTree = "<group>"; };
+		74F56F3DDB6330CFEA101FCD /* DriveWipe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DriveWipe.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		800B5C9959116C108DB166AD /* DriveWipeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveWipeApp.swift; sourceTree = "<group>"; };
+		92BA77F8934DB044EFF10664 /* EraseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EraseTests.swift; sourceTree = "<group>"; };
+		9614BEF158399596F66AD415 /* SleepAssertion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepAssertion.swift; sourceTree = "<group>"; };
+		9D8891C2682FFD7236FA5EBA /* DiskUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskUtil.swift; sourceTree = "<group>"; };
+		AEE30E1C8DC5C29C192E993D /* DrivePane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrivePane.swift; sourceTree = "<group>"; };
+		B36C8597291CE53654886F94 /* EraseOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EraseOptions.swift; sourceTree = "<group>"; };
+		BE868F45B193D4EA601B81A7 /* Drive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Drive.swift; sourceTree = "<group>"; };
+		DD05106E7360D4AA9CADBA6A /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		DFAABD11626DA80F507F0E4A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		E67BAAD52C6A2C216868038A /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
+		F9600F89FBD70BE72734DC2C /* DiskutilOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskutilOutput.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		574FF12608A9B126A4765577 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5F9AF2D154B2B2A56D0015BC /* DiskArbitration.framework in Frameworks */,
+				B65F5838CA92D1C2BB349BBF /* IOKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1060C353274FC5553D9CAF1A /* DriveWipeTests */ = {
+			isa = PBXGroup;
+			children = (
+				473034852BD6DCF7F7A820C2 /* DriveFilterTests.swift */,
+				92BA77F8934DB044EFF10664 /* EraseTests.swift */,
+			);
+			path = DriveWipeTests;
+			sourceTree = "<group>";
+		};
+		33FE4FED9FF6FECCB42D5F65 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				5944BC38E6F0DEB05A9DED5B /* DiskDescription.swift */,
+				BE868F45B193D4EA601B81A7 /* Drive.swift */,
+				6873400CBAD4C774A9B741C4 /* DriveFilter.swift */,
+				B36C8597291CE53654886F94 /* EraseOptions.swift */,
+				09CA39F3D84407044367D2EC /* StartupDisk.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		3CD51307B8D21FFF7E3FB96F /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				9D8891C2682FFD7236FA5EBA /* DiskUtil.swift */,
+				F9600F89FBD70BE72734DC2C /* DiskutilOutput.swift */,
+				1D67B09887769FACB44A0BFA /* DriveMonitor.swift */,
+				64513DE683494BF241BBD02F /* EraseJob.swift */,
+				9614BEF158399596F66AD415 /* SleepAssertion.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		44ACEE9A0819C4B44520CB82 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				40B62C18AF2D6CCBB696F6D6 /* DiskArbitration.framework */,
+				E67BAAD52C6A2C216868038A /* IOKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		4711C9CD333C52B9072B7451 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				37D042A8C449E894F5955361 /* ConfirmEraseView.swift */,
+				DFAABD11626DA80F507F0E4A /* ContentView.swift */,
+				AEE30E1C8DC5C29C192E993D /* DrivePane.swift */,
+				1A497665D2E84EFB4F9EBDA9 /* ErasePane.swift */,
+				3A9E8542767FEBC6759A27AB /* OptionsPane.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		5DA963AA7D99042BDA084C16 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				DD05106E7360D4AA9CADBA6A /* AppModel.swift */,
+				800B5C9959116C108DB166AD /* DriveWipeApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5FAB775CB82DD0EE4434E23E = {
+			isa = PBXGroup;
+			children = (
+				9D023916E9EC5A79AF37FCE7 /* DriveWipe */,
+				1060C353274FC5553D9CAF1A /* DriveWipeTests */,
+				44ACEE9A0819C4B44520CB82 /* Frameworks */,
+				FF55E67CA79AED8863AD2CF5 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9D023916E9EC5A79AF37FCE7 /* DriveWipe */ = {
+			isa = PBXGroup;
+			children = (
+				3BA1826C57022477BF41C832 /* Assets.xcassets */,
+				5DA963AA7D99042BDA084C16 /* App */,
+				33FE4FED9FF6FECCB42D5F65 /* Models */,
+				3CD51307B8D21FFF7E3FB96F /* Services */,
+				4711C9CD333C52B9072B7451 /* Views */,
+			);
+			path = DriveWipe;
+			sourceTree = "<group>";
+		};
+		FF55E67CA79AED8863AD2CF5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				74F56F3DDB6330CFEA101FCD /* DriveWipe.app */,
+				5CD08DB45BC0236240610B48 /* DriveWipeTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		299FFB8B48BFC88FBAD1035B /* DriveWipeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0DD5CC6A4FAABE944E7B059 /* Build configuration list for PBXNativeTarget "DriveWipeTests" */;
+			buildPhases = (
+				4F6F552D7B6A98913AA3EF16 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7438753149A7A97F23F27537 /* PBXTargetDependency */,
+			);
+			name = DriveWipeTests;
+			packageProductDependencies = (
+			);
+			productName = DriveWipeTests;
+			productReference = 5CD08DB45BC0236240610B48 /* DriveWipeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		925F77BE2D850BE5E2DDCD23 /* DriveWipe */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3BD4EE72566802F2CEFD9889 /* Build configuration list for PBXNativeTarget "DriveWipe" */;
+			buildPhases = (
+				23EC840FF93918FA076CE27B /* Sources */,
+				BED259A7A30E4EF98AD8455C /* Resources */,
+				574FF12608A9B126A4765577 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DriveWipe;
+			packageProductDependencies = (
+			);
+			productName = DriveWipe;
+			productReference = 74F56F3DDB6330CFEA101FCD /* DriveWipe.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5015883FE99049F5B78E8778 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					299FFB8B48BFC88FBAD1035B = {
+						ProvisioningStyle = Manual;
+					};
+					925F77BE2D850BE5E2DDCD23 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 76F18901A011F7921A11058B /* Build configuration list for PBXProject "DriveWipe" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 5FAB775CB82DD0EE4434E23E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FF55E67CA79AED8863AD2CF5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				925F77BE2D850BE5E2DDCD23 /* DriveWipe */,
+				299FFB8B48BFC88FBAD1035B /* DriveWipeTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BED259A7A30E4EF98AD8455C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6648080A1A1E3BD185AF8F4C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		23EC840FF93918FA076CE27B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9A9F169DACB0A156F080E4FC /* AppModel.swift in Sources */,
+				F9D3B7E39ECEF896AC9ECD12 /* ConfirmEraseView.swift in Sources */,
+				43AB8690B1E24075A1D05959 /* ContentView.swift in Sources */,
+				2294A30E18DEE024B1255B85 /* DiskDescription.swift in Sources */,
+				09BAD58250B2BC1EE49546BC /* DiskUtil.swift in Sources */,
+				852039BEB8D6573F1A4AC0F6 /* DiskutilOutput.swift in Sources */,
+				B4D8026FEDAEDC92406C2658 /* Drive.swift in Sources */,
+				C75786A6A5E979C523989824 /* DriveFilter.swift in Sources */,
+				296CA7F10FCF01A749D181D6 /* DriveMonitor.swift in Sources */,
+				5584514A4FDA535122D09AAF /* DrivePane.swift in Sources */,
+				38EFBA761C928D90E39F27FC /* DriveWipeApp.swift in Sources */,
+				573C0AF32DCF8774BC42F062 /* EraseJob.swift in Sources */,
+				6A96F042375309AEBCB79D0D /* EraseOptions.swift in Sources */,
+				CA3F47303BE5BF3833D30CD7 /* ErasePane.swift in Sources */,
+				BEAE86CF306639A5AC6BCBF8 /* OptionsPane.swift in Sources */,
+				ED933F09249FCD9EDA9C18B4 /* SleepAssertion.swift in Sources */,
+				57BD910D157B9C885BF627B3 /* StartupDisk.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4F6F552D7B6A98913AA3EF16 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CB401927772B790C80B85B4C /* DriveFilterTests.swift in Sources */,
+				D4F31175454AFDFC87F69C97 /* EraseTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7438753149A7A97F23F27537 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 925F77BE2D850BE5E2DDCD23 /* DriveWipe */;
+			targetProxy = B76DE269310E6B0951F612BB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		02836269E047DB5C340FE5AE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		09E8F07ACD5BD12AD5CCF552 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Drive Wipe";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 CAE Team. MIT License.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.caeteam.drivewipe;
+				PRODUCT_MODULE_NAME = DriveWipe;
+				PRODUCT_NAME = "Drive Wipe";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		28C51CC57C2A550BFD2A24B6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.caeteam.drivewipe.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Drive Wipe.app/Contents/MacOS/Drive Wipe";
+			};
+			name = Debug;
+		};
+		3F7DA638E8C28E4B6D2EA285 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		836E65C3CB90E312300FA2F2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.caeteam.drivewipe.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Drive Wipe.app/Contents/MacOS/Drive Wipe";
+			};
+			name = Release;
+		};
+		A47B7BC080238867A5E6B2D4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Drive Wipe";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 CAE Team. MIT License.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.caeteam.drivewipe;
+				PRODUCT_MODULE_NAME = DriveWipe;
+				PRODUCT_NAME = "Drive Wipe";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3BD4EE72566802F2CEFD9889 /* Build configuration list for PBXNativeTarget "DriveWipe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				09E8F07ACD5BD12AD5CCF552 /* Debug */,
+				A47B7BC080238867A5E6B2D4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		76F18901A011F7921A11058B /* Build configuration list for PBXProject "DriveWipe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				02836269E047DB5C340FE5AE /* Debug */,
+				3F7DA638E8C28E4B6D2EA285 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B0DD5CC6A4FAABE944E7B059 /* Build configuration list for PBXNativeTarget "DriveWipeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				28C51CC57C2A550BFD2A24B6 /* Debug */,
+				836E65C3CB90E312300FA2F2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5015883FE99049F5B78E8778 /* Project object */;
+}
