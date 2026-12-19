@@ -1,0 +1,52 @@
+name: USBEraser
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+targets:
+  USBEraser:
+    type: application
+    platform: macOS
+    sources: [USBEraser]
+    dependencies:
+      - sdk: DiskArbitration.framework
+      - sdk: IOKit.framework
+    settings:
+      base:
+        PRODUCT_NAME: USB Eraser
+        PRODUCT_MODULE_NAME: USBEraser
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.USBEraser
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: USB Eraser
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+  USBEraserTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [USBEraserTests]
+    dependencies:
+      - target: USBEraser
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: "-"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/USB Eraser.app/Contents/MacOS/USB Eraser"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  USBEraser:
+    build:
+      targets:
+        USBEraser: all
+        USBEraserTests: [test]
+    test:
+      targets: [USBEraserTests]

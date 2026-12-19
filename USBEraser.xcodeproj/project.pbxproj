@@ -1,0 +1,527 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1789C073D46A7C940C21F9B9 /* EraseProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F43FAF88408E61220090A83 /* EraseProgressView.swift */; };
+		35BC6B8DDC9FCBE512F37A7C /* DriveMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCD7249794200636D8D3E116 /* DriveMonitor.swift */; };
+		402D69F1A7913A580F0313A0 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D7CAF3A0E6F7932CB6EE979 /* AppModel.swift */; };
+		4A16088F9BD86F2BAB690D38 /* StartupDisk.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD50E3DAA2807010969F23C3 /* StartupDisk.swift */; };
+		684CA90BA252B3DBD0C12DAC /* SleepAssertion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 889B147F52D2F04697005920 /* SleepAssertion.swift */; };
+		693441D28482802FB5775419 /* DiskDescription.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACC87BE33079ADEE6B0AFF1C /* DiskDescription.swift */; };
+		6C03CC78D478A1F1B64582C6 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6F2BD1866EC5926EAB0132B3 /* IOKit.framework */; };
+		71FB53473EA56C3EE18FE0D0 /* EraseOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AD3A6D8AFD2976F1FF17983 /* EraseOptions.swift */; };
+		929E2C98028B222CFE83CC2C /* DiskArbitration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 57FCC5DC38B5097199D3E8A5 /* DiskArbitration.framework */; };
+		A189F64BA09AEF1D28EB981B /* DriveFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC77B34FCEBD30710AC69567 /* DriveFilter.swift */; };
+		A85CECBF5E6AB830B6D9BB2A /* Drive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BA33C301F7A41DB823CDA2F /* Drive.swift */; };
+		AA8642F5D5B35BA4D874A1EE /* EraseJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ABF85EBA4CF3898F28157BF /* EraseJob.swift */; };
+		C3468F8A0B9370A53962BF91 /* DiskUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30F6FD1EBD22572D1E76BE85 /* DiskUtil.swift */; };
+		C774789303A8337137DF3422 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D8308C76B953297A2715880 /* ContentView.swift */; };
+		C84EE177B4AB77C128AF53D3 /* USBEraserApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE8FC9FB22163221F411C18A /* USBEraserApp.swift */; };
+		D700C153F9F3DC3679C97C8C /* EraseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CFA0B75A97981C815666B1D /* EraseTests.swift */; };
+		DE4C6FFF4ABF267EE168886F /* DriveFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9FD139664EF5ED66322D2B5 /* DriveFilterTests.swift */; };
+		E89EAB829CDFB8EEC024FD9B /* DriveDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4E7E1AC8E44C29389A66F46 /* DriveDetailView.swift */; };
+		F4D1A38BEE0A0CC6D50064B8 /* DiskutilOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF9A50B6F7C05A5D07F68AF4 /* DiskutilOutput.swift */; };
+		FCB63E4BDA5E859DE6AD5FBD /* ConfirmEraseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2D12B7DAFCF1873688A4BC4 /* ConfirmEraseView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C6036C05BFED6892E1B2B34B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = ABB0D7B4075655EA2F29F43A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E7933BB98D59F5E66E2ECBF4;
+			remoteInfo = USBEraser;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0ABF85EBA4CF3898F28157BF /* EraseJob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EraseJob.swift; sourceTree = "<group>"; };
+		30F6FD1EBD22572D1E76BE85 /* DiskUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskUtil.swift; sourceTree = "<group>"; };
+		3CFA0B75A97981C815666B1D /* EraseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EraseTests.swift; sourceTree = "<group>"; };
+		4D8308C76B953297A2715880 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		57FCC5DC38B5097199D3E8A5 /* DiskArbitration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = DiskArbitration.framework; path = System/Library/Frameworks/DiskArbitration.framework; sourceTree = SDKROOT; };
+		5AD3A6D8AFD2976F1FF17983 /* EraseOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EraseOptions.swift; sourceTree = "<group>"; };
+		5BA33C301F7A41DB823CDA2F /* Drive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Drive.swift; sourceTree = "<group>"; };
+		5D7CAF3A0E6F7932CB6EE979 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		5F43FAF88408E61220090A83 /* EraseProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EraseProgressView.swift; sourceTree = "<group>"; };
+		69DE5BC8BB240CC6461E1A08 /* USBEraser.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = USBEraser.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6F2BD1866EC5926EAB0132B3 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
+		8339CCCDCC2C2FCC3FFD0AAE /* USBEraserTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = USBEraserTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		889B147F52D2F04697005920 /* SleepAssertion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepAssertion.swift; sourceTree = "<group>"; };
+		A9FD139664EF5ED66322D2B5 /* DriveFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveFilterTests.swift; sourceTree = "<group>"; };
+		ACC87BE33079ADEE6B0AFF1C /* DiskDescription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskDescription.swift; sourceTree = "<group>"; };
+		AE8FC9FB22163221F411C18A /* USBEraserApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBEraserApp.swift; sourceTree = "<group>"; };
+		B2D12B7DAFCF1873688A4BC4 /* ConfirmEraseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmEraseView.swift; sourceTree = "<group>"; };
+		B4E7E1AC8E44C29389A66F46 /* DriveDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveDetailView.swift; sourceTree = "<group>"; };
+		DC77B34FCEBD30710AC69567 /* DriveFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveFilter.swift; sourceTree = "<group>"; };
+		DF9A50B6F7C05A5D07F68AF4 /* DiskutilOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskutilOutput.swift; sourceTree = "<group>"; };
+		FCD7249794200636D8D3E116 /* DriveMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveMonitor.swift; sourceTree = "<group>"; };
+		FD50E3DAA2807010969F23C3 /* StartupDisk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartupDisk.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0084FBA7FC23439D6C57A41E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				929E2C98028B222CFE83CC2C /* DiskArbitration.framework in Frameworks */,
+				6C03CC78D478A1F1B64582C6 /* IOKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		022EA76EA6012AFBEEF7F76C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				69DE5BC8BB240CC6461E1A08 /* USBEraser.app */,
+				8339CCCDCC2C2FCC3FFD0AAE /* USBEraserTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2B7BB48F314F73081A0A741D /* App */ = {
+			isa = PBXGroup;
+			children = (
+				5D7CAF3A0E6F7932CB6EE979 /* AppModel.swift */,
+				AE8FC9FB22163221F411C18A /* USBEraserApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		3C5E9536E59B90CA9858F69C /* USBEraser */ = {
+			isa = PBXGroup;
+			children = (
+				2B7BB48F314F73081A0A741D /* App */,
+				5E9FBAB363245BB992ABFA24 /* Models */,
+				CFFEBB68726E7734B5F072D8 /* Services */,
+				BB0BCA2CC5D6E9AFD3D7D8BA /* Views */,
+			);
+			path = USBEraser;
+			sourceTree = "<group>";
+		};
+		3E5E18BFDBB579E0D16C137F /* USBEraserTests */ = {
+			isa = PBXGroup;
+			children = (
+				A9FD139664EF5ED66322D2B5 /* DriveFilterTests.swift */,
+				3CFA0B75A97981C815666B1D /* EraseTests.swift */,
+			);
+			path = USBEraserTests;
+			sourceTree = "<group>";
+		};
+		5E9FBAB363245BB992ABFA24 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				ACC87BE33079ADEE6B0AFF1C /* DiskDescription.swift */,
+				5BA33C301F7A41DB823CDA2F /* Drive.swift */,
+				DC77B34FCEBD30710AC69567 /* DriveFilter.swift */,
+				5AD3A6D8AFD2976F1FF17983 /* EraseOptions.swift */,
+				FD50E3DAA2807010969F23C3 /* StartupDisk.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		B0194171BBE5D3D19020E07F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				57FCC5DC38B5097199D3E8A5 /* DiskArbitration.framework */,
+				6F2BD1866EC5926EAB0132B3 /* IOKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		BB0BCA2CC5D6E9AFD3D7D8BA /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B2D12B7DAFCF1873688A4BC4 /* ConfirmEraseView.swift */,
+				4D8308C76B953297A2715880 /* ContentView.swift */,
+				B4E7E1AC8E44C29389A66F46 /* DriveDetailView.swift */,
+				5F43FAF88408E61220090A83 /* EraseProgressView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		CFFEBB68726E7734B5F072D8 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				30F6FD1EBD22572D1E76BE85 /* DiskUtil.swift */,
+				DF9A50B6F7C05A5D07F68AF4 /* DiskutilOutput.swift */,
+				FCD7249794200636D8D3E116 /* DriveMonitor.swift */,
+				0ABF85EBA4CF3898F28157BF /* EraseJob.swift */,
+				889B147F52D2F04697005920 /* SleepAssertion.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		EABC944808ED589F45FF6955 = {
+			isa = PBXGroup;
+			children = (
+				3C5E9536E59B90CA9858F69C /* USBEraser */,
+				3E5E18BFDBB579E0D16C137F /* USBEraserTests */,
+				B0194171BBE5D3D19020E07F /* Frameworks */,
+				022EA76EA6012AFBEEF7F76C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A2224CAB44F3DE8CEBFE75DB /* USBEraserTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 61FDFE6532EF72A4B70F5BA0 /* Build configuration list for PBXNativeTarget "USBEraserTests" */;
+			buildPhases = (
+				6E54C4E668F961D204F77192 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D803120520E7F0F50A277354 /* PBXTargetDependency */,
+			);
+			name = USBEraserTests;
+			packageProductDependencies = (
+			);
+			productName = USBEraserTests;
+			productReference = 8339CCCDCC2C2FCC3FFD0AAE /* USBEraserTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E7933BB98D59F5E66E2ECBF4 /* USBEraser */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BEEBCF746D034E4543A4B8AB /* Build configuration list for PBXNativeTarget "USBEraser" */;
+			buildPhases = (
+				EAA2B7208745DAA5B39E12D4 /* Sources */,
+				0084FBA7FC23439D6C57A41E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = USBEraser;
+			packageProductDependencies = (
+			);
+			productName = USBEraser;
+			productReference = 69DE5BC8BB240CC6461E1A08 /* USBEraser.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		ABB0D7B4075655EA2F29F43A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					E7933BB98D59F5E66E2ECBF4 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 1C9C805AEAD630030FF375BE /* Build configuration list for PBXProject "USBEraser" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = EABC944808ED589F45FF6955;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 022EA76EA6012AFBEEF7F76C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E7933BB98D59F5E66E2ECBF4 /* USBEraser */,
+				A2224CAB44F3DE8CEBFE75DB /* USBEraserTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6E54C4E668F961D204F77192 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DE4C6FFF4ABF267EE168886F /* DriveFilterTests.swift in Sources */,
+				D700C153F9F3DC3679C97C8C /* EraseTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EAA2B7208745DAA5B39E12D4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				402D69F1A7913A580F0313A0 /* AppModel.swift in Sources */,
+				FCB63E4BDA5E859DE6AD5FBD /* ConfirmEraseView.swift in Sources */,
+				C774789303A8337137DF3422 /* ContentView.swift in Sources */,
+				693441D28482802FB5775419 /* DiskDescription.swift in Sources */,
+				C3468F8A0B9370A53962BF91 /* DiskUtil.swift in Sources */,
+				F4D1A38BEE0A0CC6D50064B8 /* DiskutilOutput.swift in Sources */,
+				A85CECBF5E6AB830B6D9BB2A /* Drive.swift in Sources */,
+				E89EAB829CDFB8EEC024FD9B /* DriveDetailView.swift in Sources */,
+				A189F64BA09AEF1D28EB981B /* DriveFilter.swift in Sources */,
+				35BC6B8DDC9FCBE512F37A7C /* DriveMonitor.swift in Sources */,
+				AA8642F5D5B35BA4D874A1EE /* EraseJob.swift in Sources */,
+				71FB53473EA56C3EE18FE0D0 /* EraseOptions.swift in Sources */,
+				1789C073D46A7C940C21F9B9 /* EraseProgressView.swift in Sources */,
+				684CA90BA252B3DBD0C12DAC /* SleepAssertion.swift in Sources */,
+				4A16088F9BD86F2BAB690D38 /* StartupDisk.swift in Sources */,
+				C84EE177B4AB77C128AF53D3 /* USBEraserApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D803120520E7F0F50A277354 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E7933BB98D59F5E66E2ECBF4 /* USBEraser */;
+			targetProxy = C6036C05BFED6892E1B2B34B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3B31CC0A6B5F8E10B332C9B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		80785B2BAB92CD3FC3A0F900 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "USB Eraser";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.USBEraser;
+				PRODUCT_MODULE_NAME = USBEraser;
+				PRODUCT_NAME = "USB Eraser";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		9846DF58E1705586092E035D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C8E46575C2955886C5666283 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "USB Eraser";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.USBEraser;
+				PRODUCT_MODULE_NAME = USBEraser;
+				PRODUCT_NAME = "USB Eraser";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		D3CAC442EB1D27352E11B7A7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.USBEraserTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/USB Eraser.app/Contents/MacOS/USB Eraser";
+			};
+			name = Debug;
+		};
+		E8EFFEBEA0EC3C7ED5E9CD23 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.USBEraserTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/USB Eraser.app/Contents/MacOS/USB Eraser";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1C9C805AEAD630030FF375BE /* Build configuration list for PBXProject "USBEraser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3B31CC0A6B5F8E10B332C9B2 /* Debug */,
+				9846DF58E1705586092E035D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		61FDFE6532EF72A4B70F5BA0 /* Build configuration list for PBXNativeTarget "USBEraserTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D3CAC442EB1D27352E11B7A7 /* Debug */,
+				E8EFFEBEA0EC3C7ED5E9CD23 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BEEBCF746D034E4543A4B8AB /* Build configuration list for PBXNativeTarget "USBEraser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C8E46575C2955886C5666283 /* Debug */,
+				80785B2BAB92CD3FC3A0F900 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = ABB0D7B4075655EA2F29F43A /* Project object */;
+}
