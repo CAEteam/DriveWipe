@@ -63,24 +63,21 @@ The App Sandbox is off, because DiskArbitration and `diskutil` need direct disk 
 
 ## Releasing
 
-Releases use [semantic versioning](https://semver.org). Push a tag and GitHub Actions does the rest:
+Releases use [semantic versioning](https://semver.org) and are signed on a maintainer's Mac. The signing certificate and notarization key never leave that Mac's Keychain, and GitHub holds no signing secrets. CI on GitHub only builds and tests.
+
+One-time setup: a Developer ID Application certificate in your Keychain, plus a saved notarization key:
 
 ```sh
-git tag v1.2.3 && git push origin v1.2.3
+xcrun notarytool store-credentials drivewipe --key AuthKey_XXXX.p8 --key-id KEYID --issuer ISSUERID
 ```
 
-The [release workflow](.github/workflows/release.yml) runs the tests, then builds, signs, notarizes and staples the app and the DMG. It publishes `DriveWipe-1.2.3.dmg`, its SHA-256 checksum, and `DriveWipe.dmg` (always the latest version). It needs these repository secrets:
+Then, from an up-to-date `main`:
 
-| Secret | Value |
-| --- | --- |
-| `MACOS_CERT_P12_BASE64` | Developer ID Application certificate and key, exported as `.p12`, base64-encoded |
-| `MACOS_CERT_PASSWORD` | Password for that `.p12` |
-| `APPLE_TEAM_ID` | Apple Developer team ID |
-| `NOTARY_KEY_P8_BASE64` | App Store Connect API key (`.p8`), base64-encoded |
-| `NOTARY_KEY_ID` | That key's ID |
-| `NOTARY_ISSUER_ID` | App Store Connect issuer ID |
+```sh
+scripts/publish.sh 1.2.3
+```
 
-To build a release on your own Mac instead, use `TEAM_ID=… NOTARY_PROFILE=… scripts/release.sh 1.2.3`.
+This runs the tests, then builds, signs, notarizes and staples the app and the DMG. It then tags `v1.2.3` and publishes a GitHub release with `DriveWipe-1.2.3.dmg`, its SHA-256 checksum, and `DriveWipe.dmg` (always the latest version). To build a DMG without publishing it, use `scripts/release.sh 1.2.3`.
 
 ## License
 

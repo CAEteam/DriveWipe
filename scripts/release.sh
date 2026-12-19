@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds a Developer ID–signed, notarized and stapled DMG of Drive Wipe.
-# Used by .github/workflows/release.yml and can be run on a Mac by hand.
+# Called by scripts/publish.sh; can also be run on its own to build a DMG.
 #
 # Usage: scripts/release.sh X.Y.Z [build-number]
 #

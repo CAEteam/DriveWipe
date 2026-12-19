@@ -49,3 +49,9 @@
 - Steps 1–2 run locally first. I'll ask before the first push to the public repo and before merging.
 - After that: CI; you add the secrets; tag `v0.1.0`; check the DMG installs cleanly on this Mac.
 - Then the website changes, which I'll ask about before deploying.
+
+## Decision (2026-12-19): sign releases locally only
+- No signing secrets on GitHub. `release.yml` is removed, and CI only builds and tests.
+- `scripts/publish.sh X.Y.Z` runs on the maintainer's Mac: tests, sign, notarize, staple, tag, then a GitHub release.
+- Notarization uses a Keychain profile (`xcrun notarytool store-credentials drivewipe`).
+- The GitHub repo uses SHA-256 object IDs, so CI checks out by hand (`actions/checkout` can't fetch these repos).
