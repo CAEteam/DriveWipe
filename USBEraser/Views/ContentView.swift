@@ -28,7 +28,7 @@ struct ContentView: View {
                         OptionsPane()
                     }
                     Divider()
-                    StepPane(number: 3, title: "Erase", isActive: model.isDriveConfirmed,
+                    StepPane(number: 3, title: "Erase & Eject", isActive: model.isDriveConfirmed,
                              inactiveHint: "Choose a drive first.") {
                         ErasePane()
                     }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Step 3: review, erase, and follow progress in place.
+/// Step 3: review and erase, then eject — the end of the workflow in one column.
 struct ErasePane: View {
     @Environment(AppModel.self) private var model
 
@@ -14,23 +14,27 @@ struct ErasePane: View {
                     ResultView(
                         symbol: "checkmark.circle.fill", color: .green,
                         title: "Erase Complete",
-                        message: "“\(job.drive.displayName)” was erased and formatted as \(job.options.format.title) named “\(job.options.volumeName)”.",
-                        showEject: true
+                        message: "“\(job.drive.displayName)” was erased and formatted as \(job.options.format.title) named “\(job.options.volumeName)”. Eject it below before you unplug it.",
+                        isSuccess: true
                     )
                 case .failed(let message):
                     ResultView(symbol: "xmark.octagon.fill", color: .red,
-                               title: "Erase Failed", message: message, showEject: false)
+                               title: "Erase Failed", message: message, isSuccess: false)
                 case .cancelled:
                     ResultView(
                         symbol: "exclamationmark.triangle.fill", color: .orange,
                         title: "Erase Stopped",
                         message: "The drive is only partly erased and may not be usable. Erase it again before you use it.",
-                        showEject: false
+                        isSuccess: false
                     )
                 }
             } else {
                 ReviewView()
             }
+
+            Spacer(minLength: 0)
+            Divider()
+            EjectSection()
         }
         .padding(.horizontal, 20)
         .padding(.bottom, 20)
@@ -59,8 +63,6 @@ private struct ReviewView: View {
               systemImage: "exclamationmark.triangle.fill")
             .symbolRenderingMode(.multicolor)
             .font(.callout)
-
-        Spacer(minLength: 0)
 
         Button(role: .destructive) {
             model.requestErase()
@@ -120,8 +122,6 @@ private struct RunningView: View {
             .font(.callout)
             .foregroundStyle(.secondary)
 
-        Spacer(minLength: 0)
-
         Button {
             confirmingStop = true
         } label: {
@@ -143,7 +143,7 @@ private struct ResultView: View {
     let color: Color
     let title: String
     let message: String
-    let showEject: Bool
+    let isSuccess: Bool
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -157,25 +157,61 @@ private struct ResultView: View {
             }
         }
 
-        Spacer(minLength: 0)
-
-        HStack {
-            if showEject, let job = model.job {
-                Button {
-                    let drive = job.drive
-                    model.finishJob()
-                    Task { await model.eject(drive) }
-                } label: {
-                    Label("Eject", systemImage: "eject").frame(maxWidth: .infinity)
-                }
-            }
-            Button {
-                model.finishJob()
-            } label: {
-                Text("Done").frame(maxWidth: .infinity)
-            }
-            .keyboardShortcut(.defaultAction)
+        // After success the next step is Eject (below); this just starts over.
+        Button(isSuccess ? "Erase Another Drive" : "Start Over") {
+            model.finishJob()
         }
         .controlSize(.large)
+        .help("Go back to step 1 without ejecting")
+    }
+}
+
+/// Always at the bottom of step 3, so the last step is in view from the start.
+private struct EjectSection: View {
+    @Environment(AppModel.self) private var model
+
+    private var erased: Bool { model.job?.state == .succeeded }
+
+    private var hint: String {
+        if model.isErasing { return "Available when erasing finishes." }
+        if erased { return "Eject the drive before you unplug it." }
+        return "Eject now if this isn't the drive you want, or after erasing."
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Eject")
+                .font(.headline)
+            Text(hint)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+
+            if erased {
+                ejectButton
+                    .buttonStyle(.borderedProminent)
+                    .keyboardShortcut(.defaultAction)
+            } else {
+                ejectButton
+            }
+        }
+    }
+
+    private var ejectButton: some View {
+        Button {
+            model.ejectDrive()
+        } label: {
+            HStack {
+                if model.isEjecting {
+                    ProgressView().controlSize(.small)
+                    Text("Ejecting…")
+                } else {
+                    Label(model.ejectTarget.map { "Eject “\($0.displayName)”" } ?? "Eject", systemImage: "eject")
+                }
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .controlSize(.large)
+        .help("Eject the drive (⌘E)")
+        .disabled(!model.canEject)
     }
 }

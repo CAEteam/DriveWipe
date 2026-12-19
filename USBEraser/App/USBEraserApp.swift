@@ -19,7 +19,7 @@ struct USBEraserApp: App {
         .commands {
             CommandGroup(replacing: .newItem) {}
             CommandMenu("Drive") {
-                Button("Eject") { model.ejectSelected() }
+                Button("Eject") { model.ejectDrive() }
                     .keyboardShortcut("e")
                     .disabled(!model.canEject)
                 Button("Erase…") { model.requestErase() }

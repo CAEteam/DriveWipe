@@ -20,6 +20,9 @@ final class AppModel {
     var job: EraseJob?
     var isConfirmingErase = false
     private(set) var isEjecting = false
+    /// Name of the drive just ejected, shown until another drive appears.
+    private(set) var lastEjectedName: String?
+    @ObservationIgnored private var knownDriveIDs: Set<String> = []
     var alert: AppAlert?
 
     var drives: [Drive] { monitor.drives }
@@ -48,7 +51,13 @@ final class AppModel {
         return !isBusy && drive.disk.isWritable && options.nameProblem == nil
     }
 
-    var canEject: Bool { selectedDrive != nil && !isBusy }
+    /// The drive Eject acts on: the one just erased, else the confirmed one.
+    var ejectTarget: Drive? {
+        if let job, !job.isRunning { return job.drive }
+        return confirmedDrive
+    }
+
+    var canEject: Bool { ejectTarget != nil && !isErasing && !isEjecting }
 
     func start() { monitor.start() }
 
@@ -61,6 +70,7 @@ final class AppModel {
     func confirmSelectedDrive() {
         guard canConfirmDrive, let drive = selectedDrive else { return }
         selectedID = drive.id
+        lastEjectedName = nil
         confirmedDriveID = drive.id
         confirmedFingerprint = drive.fingerprint
     }
@@ -73,6 +83,10 @@ final class AppModel {
     /// Keeps the selection valid and drops the confirmation if the drive
     /// is unplugged or replaced. Called whenever the drive list changes.
     func drivesDidChange() {
+        // A newly connected drive starts a fresh round, so drop the notice.
+        let ids = Set(drives.map(\.id))
+        if !ids.subtracting(knownDriveIDs).isEmpty { lastEjectedName = nil }
+        knownDriveIDs = ids
         if !drives.contains(where: { $0.id == selectedID }) {
             selectedID = drives.first?.id
         }
@@ -114,8 +128,9 @@ final class AppModel {
         confirmedDriveID = nil
     }
 
-    func ejectSelected() {
-        guard canEject, let drive = selectedDrive else { return }
+    func ejectDrive() {
+        guard canEject, let drive = ejectTarget else { return }
+        if job != nil { finishJob() }
         Task { await eject(drive) }
     }
 
@@ -124,7 +139,10 @@ final class AppModel {
         isEjecting = true
         defer { isEjecting = false }
         let result = await DiskUtil.run(["eject", "/dev/\(drive.id)"])
-        if result.status != 0 {
+        if result.status == 0 {
+            confirmedDriveID = nil
+            lastEjectedName = drive.displayName
+        } else {
             alert = AppAlert(
                 title: "Couldn't Eject “\(drive.displayName)”",
                 message: DiskutilOutput.errorSummary(output: result.output, status: result.status)

@@ -9,13 +9,30 @@ struct DrivePane: View {
 
         VStack(alignment: .leading, spacing: 14) {
             if model.drives.isEmpty {
-                ContentUnavailableView {
-                    Label("Connect a USB Drive", systemImage: "externaldrive.badge.plus")
-                } description: {
-                    Text("Plug in the drive you want to erase. Internal disks are never shown.")
+                Group {
+                    if let ejected = model.lastEjectedName {
+                        ContentUnavailableView {
+                            Label("“\(ejected)” Was Ejected", systemImage: "checkmark.circle")
+                        } description: {
+                            Text("It's safe to unplug. Connect another USB drive to erase it.")
+                        }
+                    } else {
+                        ContentUnavailableView {
+                            Label("Connect a USB Drive", systemImage: "externaldrive.badge.plus")
+                        } description: {
+                            Text("Plug in the drive you want to erase. Internal disks are never shown.")
+                        }
+                    }
                 }
                 .frame(maxHeight: .infinity)
             } else {
+                if let ejected = model.lastEjectedName {
+                    Label(
+                        "“\(ejected)” was ejected. It's safe to unplug.", systemImage: "checkmark.circle.fill"
+                    )
+                    .font(.callout)
+                    .foregroundStyle(.green)
+                }
                 List(model.drives, selection: $model.selectedID) { drive in
                     DriveRow(drive: drive)
                         .tag(drive.id)
@@ -37,18 +54,6 @@ struct DrivePane: View {
                 }
 
                 HStack {
-                    Button {
-                        model.ejectSelected()
-                    } label: {
-                        Label("Eject", systemImage: "eject")
-                    }
-                    .help("Eject the selected drive (⌘E)")
-                    .disabled(!model.canEject)
-
-                    if model.isEjecting {
-                        ProgressView().controlSize(.small)
-                    }
-
                     Spacer()
 
                     if model.confirmedDriveID == nil {
@@ -100,27 +105,35 @@ private struct DriveInfo: View {
                 row("Capacity", capacityText)
                 row("Connection", "USB")
                 row("Partition Map", drive.partitionMapText)
-                row("Volumes", drive.volumes.isEmpty ? "None mounted" : drive.volumes.map(\.name).joined(separator: ", "))
+                row(
+                    "Volumes",
+                    drive.volumes.isEmpty ? "None mounted" : drive.volumes.map(\.name).joined(separator: ", ")
+                )
                 row("Device", drive.id)
             }
             .font(.callout)
 
             if let used = drive.usedBytes, drive.disk.mediaSize > 0 {
-                ProgressView(value: Double(min(used, drive.disk.mediaSize)), total: Double(drive.disk.mediaSize))
-                    .accessibilityLabel("Space used")
+                ProgressView(
+                    value: Double(min(used, drive.disk.mediaSize)), total: Double(drive.disk.mediaSize)
+                )
+                .accessibilityLabel("Space used")
             }
 
             if !drive.disk.isWritable {
-                Label("This drive is read-only. Check for a lock switch on the drive.", systemImage: "lock.fill")
-                    .font(.callout)
-                    .foregroundStyle(.orange)
+                Label(
+                    "This drive is read-only. Check for a lock switch on the drive.", systemImage: "lock.fill"
+                )
+                .font(.callout)
+                .foregroundStyle(.orange)
             }
         }
     }
 
     private var capacityText: String {
         guard let used = drive.usedBytes else { return drive.capacityText }
-        return "\(drive.capacityText) (\(ByteCountFormatter.string(fromByteCount: used, countStyle: .file)) used)"
+        return
+            "\(drive.capacityText) (\(ByteCountFormatter.string(fromByteCount: used, countStyle: .file)) used)"
     }
 
     private func row(_ label: String, _ value: String) -> some View {
