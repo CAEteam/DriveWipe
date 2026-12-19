@@ -1,5 +1,5 @@
 import Testing
-@testable import USBEraser
+@testable import DriveWipe
 
 struct DiskutilOutputTests {
     @Test func readsLatestPercent() {

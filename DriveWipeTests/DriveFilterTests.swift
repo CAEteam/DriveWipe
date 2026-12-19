@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import USBEraser
+@testable import DriveWipe
 
 private func usbStick(_ bsd: String = "disk4") -> DiskDescription {
     DiskDescription(

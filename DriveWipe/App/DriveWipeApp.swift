@@ -2,12 +2,12 @@ import AppKit
 import SwiftUI
 
 @main
-struct USBEraserApp: App {
+struct DriveWipeApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var model = AppModel()
 
     var body: some Scene {
-        Window("USB Eraser", id: "main") {
+        Window("Drive Wipe", id: "main") {
             ContentView()
                 .environment(model)
                 .onAppear {

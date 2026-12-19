@@ -1,4 +1,4 @@
-name: USBEraser
+name: DriveWipe
 options:
   bundleIdPrefix: com.caeteam
   deploymentTarget:
@@ -8,45 +8,53 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MACOSX_DEPLOYMENT_TARGET: "15.0"
+    # Overridden by the release workflow from the git tag and CI run number.
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
 targets:
-  USBEraser:
+  DriveWipe:
     type: application
     platform: macOS
-    sources: [USBEraser]
+    sources: [DriveWipe]
     dependencies:
       - sdk: DiskArbitration.framework
       - sdk: IOKit.framework
     settings:
       base:
-        PRODUCT_NAME: USB Eraser
-        PRODUCT_MODULE_NAME: USBEraser
-        PRODUCT_BUNDLE_IDENTIFIER: com.caeteam.usberaser
+        # The app file people see is "Drive Wipe.app"; everything else is DriveWipe.
+        PRODUCT_NAME: Drive Wipe
+        PRODUCT_MODULE_NAME: DriveWipe
+        PRODUCT_BUNDLE_IDENTIFIER: com.caeteam.drivewipe
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: USB Eraser
+        INFOPLIST_KEY_CFBundleDisplayName: Drive Wipe
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright © 2026 CAE Team. MIT License."
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: NO
-        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_STYLE: Manual
         CODE_SIGN_IDENTITY: "-"
-  USBEraserTests:
+  DriveWipeTests:
     type: bundle.unit-test
     platform: macOS
-    sources: [USBEraserTests]
+    sources: [DriveWipeTests]
     dependencies:
-      - target: USBEraser
+      - target: DriveWipe
     settings:
       base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.caeteam.drivewipe.tests
         GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Manual
         CODE_SIGN_IDENTITY: "-"
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/USB Eraser.app/Contents/MacOS/USB Eraser"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Drive Wipe.app/Contents/MacOS/Drive Wipe"
         BUNDLE_LOADER: "$(TEST_HOST)"
 schemes:
-  USBEraser:
+  DriveWipe:
     build:
       targets:
-        USBEraser: all
-        USBEraserTests: [test]
+        DriveWipe: all
+        DriveWipeTests: [test]
     test:
-      targets: [USBEraserTests]
+      targets: [DriveWipeTests]
+    archive:
+      config: Release

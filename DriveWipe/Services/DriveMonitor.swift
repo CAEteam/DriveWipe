@@ -28,7 +28,7 @@ final class DriveMonitor {
         }
 
         guard let session = DASessionCreate(kCFAllocatorDefault) else {
-            loadError = "USB Eraser couldn't connect to the macOS disk service."
+            loadError = "Drive Wipe couldn't connect to the macOS disk service."
             return
         }
         let context = Unmanaged.passUnretained(self).toOpaque()

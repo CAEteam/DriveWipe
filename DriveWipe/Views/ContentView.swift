@@ -36,7 +36,7 @@ struct ContentView: View {
             }
         }
         .frame(minWidth: 960, minHeight: 540)
-        .navigationTitle("USB Eraser")
+        .navigationTitle("Drive Wipe")
         .sheet(isPresented: $model.isConfirmingErase) {
             if let drive = model.confirmedDrive {
                 ConfirmEraseView(drive: drive, options: model.options) {

@@ -6,7 +6,7 @@ enum StartupDisk {
     enum LoadError: LocalizedError {
         case unreadable
         var errorDescription: String? {
-            "USB Eraser couldn't identify the startup disk, so it won't list any drives."
+            "Drive Wipe couldn't identify the startup disk, so it won't list any drives."
         }
     }
 
