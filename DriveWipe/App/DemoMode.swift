@@ -32,24 +32,26 @@ enum DemoMode {
         Drive(
             disk: DiskDescription(
                 bsdName: "disk4", isWhole: true, isInternal: false, deviceProtocol: "USB",
-                deviceVendor: "SanDisk", deviceModel: "Ultra Fit",
-                devicePath: "IOService:/demo/usb@1/SanDisk Ultra Fit",
+                deviceVendor: "WD", deviceModel: "Elements 25A3",
+                devicePath: "IOService:/demo/usb@1/WD Elements 25A3",
                 mediaPath: "IODeviceTree:/demo/usb@1/@0:0",
-                mediaName: "SanDisk Ultra Fit Media", mediaContent: "GUID_partition_scheme",
-                mediaSize: 64_023_257_088, mediaUUID: "D3A0D3A0-0000-4000-8000-000000000004"
+                mediaName: "WD Elements 25A3 Media", mediaContent: "GUID_partition_scheme",
+                mediaSize: 18_000_207_937_536, mediaUUID: "D3A0D3A0-0000-4000-8000-000000000004"
             ),
-            volumes: [Drive.Volume(name: "PHOTOS", url: nil)]
+            volumes: [Drive.Volume(name: "BACKUP", url: nil)],
+            speedEstimate: .assumed(mediumType: "Rotational", usbLinkMbps: 5_000)
         ),
         Drive(
             disk: DiskDescription(
                 bsdName: "disk5", isWhole: true, isInternal: false, deviceProtocol: "USB",
-                deviceVendor: "Samsung", deviceModel: "BAR Plus",
-                devicePath: "IOService:/demo/usb@2/Samsung BAR Plus",
+                deviceVendor: "SanDisk", deviceModel: "Ultra Fit",
+                devicePath: "IOService:/demo/usb@2/SanDisk Ultra Fit",
                 mediaPath: "IODeviceTree:/demo/usb@2/@0:0",
-                mediaName: "Samsung BAR Plus Media", mediaContent: "FDisk_partition_scheme",
-                mediaSize: 128_043_712_512, mediaUUID: "D3A0D3A0-0000-4000-8000-000000000005"
+                mediaName: "SanDisk Ultra Fit Media", mediaContent: "FDisk_partition_scheme",
+                mediaSize: 64_023_257_088, mediaUUID: "D3A0D3A0-0000-4000-8000-000000000005"
             ),
-            volumes: [Drive.Volume(name: "BACKUP", url: nil)]
+            volumes: [Drive.Volume(name: "PHOTOS", url: nil)],
+            speedEstimate: .assumed(mediumType: nil, usbLinkMbps: 5_000)
         ),
     ]
 
@@ -61,23 +63,30 @@ enum DemoMode {
         model.selectedID = drives[0].id
         guard scene != .choose else { return }
 
-        model.options = EraseOptions(name: "PHOTOS", format: .exFAT, security: .zeroPass)
+        model.options = EraseOptions(name: "BACKUP", format: .exFAT, security: .zeroPass)
         model.confirmSelectedDrive()
         guard let drive = model.confirmedDrive else { return }
 
+        // An hour and 12 minutes into a zero fill at 180 MB/s.
+        let speed = 180_000_000.0
+        let elapsed: TimeInterval = 72 * 60
+        let written = UInt64(elapsed * speed)
+        let total = Double(drive.disk.mediaSize)
         switch scene {
         case .choose, .options:
             break
         case .erasing:
             model.job = .frozen(
-                drive: drive, options: model.options, state: .running, fraction: 0.42,
+                drive: drive, options: model.options, state: .running,
+                fraction: 0.01 + 0.94 * Double(written) / total,
                 phaseTitle: "Overwriting drive (1 pass)…", statusLine: "Started erase on disk4",
-                timeRemaining: 11 * 60 + 40
+                timeRemaining: (total - Double(written)) / speed, elapsed: elapsed,
+                bytesWritten: written, bytesPerSecond: speed
             )
         case .done:
             model.job = .frozen(
                 drive: drive, options: model.options, state: .succeeded, fraction: 1,
-                phaseTitle: "Finished"
+                phaseTitle: "Finished", elapsed: total / speed + 9 * 60
             )
         }
     }

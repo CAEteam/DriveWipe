@@ -135,6 +135,10 @@ final class AppModel {
             let same = isFirstStep ? current == original : current.isSameDevice(as: original)
             guard same else { throw EraseError.driveChanged }
         }
+        #if DEBUG
+        // Demo drives aren't real, so never read a real disk's counters.
+        if monitor.isDemo { job.readBytesWritten = { _ in nil } }
+        #endif
         self.job = job
         job.start()
     }

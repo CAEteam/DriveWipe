@@ -10,7 +10,7 @@ final class ScreenshotTests: XCTestCase {
 
     func testChooseDrive() { captureBothAppearances(scene: "choose", waitFor: "Use This Drive") }
     func testOptions() { captureBothAppearances(scene: "options", waitFor: "Change Drive") }
-    func testErasing() { captureBothAppearances(scene: "erasing", waitFor: "Stop…") }
+    func testErasing() { captureBothAppearances(scene: "erasing", waitFor: "Show Log") }
     func testDone() { captureBothAppearances(scene: "done", waitFor: "Erase Complete") }
 
     private func captureBothAppearances(scene: String, waitFor label: String) {

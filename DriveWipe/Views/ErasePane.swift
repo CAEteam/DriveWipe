@@ -12,17 +12,17 @@ struct ErasePane: View {
                     RunningView(job: job)
                 case .succeeded:
                     ResultView(
-                        symbol: "checkmark.circle.fill", color: .green,
+                        job: job, symbol: "checkmark.circle.fill", color: .green,
                         title: "Erase Complete",
                         message: "“\(job.drive.displayName)” was erased and formatted as \(job.options.format.title) named “\(job.options.volumeName)”. Eject it below before you unplug it.",
                         isSuccess: true
                     )
                 case .failed(let message):
-                    ResultView(symbol: "xmark.octagon.fill", color: .red,
+                    ResultView(job: job, symbol: "xmark.octagon.fill", color: .red,
                                title: "Erase Failed", message: message, isSuccess: false)
                 case .cancelled:
                     ResultView(
-                        symbol: "exclamationmark.triangle.fill", color: .orange,
+                        job: job, symbol: "exclamationmark.triangle.fill", color: .orange,
                         title: "Erase Stopped",
                         message: "The drive is only partly erased and may not be usable. Erase it again before you use it.",
                         isSuccess: false
@@ -54,6 +54,10 @@ private struct ReviewView: View {
                 row("New name", model.options.volumeName)
                 row("Format", model.options.format.title)
                 row("Security", model.options.security.title)
+                if let drive {
+                    row("Time", EraseEstimate.label(model.options.security, size: drive.disk.mediaSize,
+                                                    speed: drive.speedEstimate))
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(6)
@@ -89,43 +93,62 @@ private struct ReviewView: View {
 private struct RunningView: View {
     let job: EraseJob
     @State private var confirmingStop = false
+    @State private var showingLog = false
 
     var body: some View {
         Text("Erasing “\(job.drive.displayName)”")
             .font(.headline)
 
         ProgressView(value: job.fraction)
-            .accessibilityValue(job.fraction.formatted(.percent.precision(.fractionLength(0))))
+            .accessibilityValue(percentText)
 
         HStack(alignment: .firstTextBaseline) {
             Text(job.phaseTitle)
             Spacer()
-            Text(job.fraction.formatted(.percent.precision(.fractionLength(0))))
+            Text(percentText)
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
         }
 
-        if let remaining = job.timeRemaining {
-            Text("About \(Duration.seconds(remaining).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .wide, maximumUnitCount: 2))) left")
+        if let written = job.bytesWritten, let total = job.bytesToWrite {
+            Text(writtenText(written: written, total: total))
+                .monospacedDigit()
                 .foregroundStyle(.secondary)
         }
 
-        if !job.statusLine.isEmpty {
-            Text(job.statusLine)
-                .font(.caption.monospaced())
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .truncationMode(.middle)
+        // Ticks every second without the job publishing anything.
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 10, verticalSpacing: 4) {
+                GridRow {
+                    Text("Elapsed").foregroundStyle(.secondary)
+                    Text(EraseEstimate.clock(job.elapsed(at: context.date))).monospacedDigit()
+                }
+                GridRow {
+                    Text("Time left").foregroundStyle(.secondary)
+                    Text(job.timeRemaining.map { EraseEstimate.roughly($0) } ?? "Working it out…")
+                }
+            }
         }
 
-        Text("Keep the drive connected. Your Mac won't go to sleep until this is done.")
-            .font(.callout)
-            .foregroundStyle(.secondary)
+        if job.isStalled {
+            Label("Nothing has been written to the drive for \(Int(job.stalledSeconds / 60)) minutes. Check the cable and the drive's power, or open the log.",
+                  systemImage: "exclamationmark.triangle.fill")
+                .symbolRenderingMode(.multicolor)
+                .font(.callout)
+                .fixedSize(horizontal: false, vertical: true)
+        } else {
+            Text("Keep the drive connected. Your Mac won't go to sleep until this is done.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        }
 
-        Button {
-            confirmingStop = true
-        } label: {
-            Text("Stop…").frame(maxWidth: .infinity)
+        HStack {
+            Button("Show Log") { showingLog = true }
+            Button {
+                confirmingStop = true
+            } label: {
+                Text("Stop…").frame(maxWidth: .infinity)
+            }
         }
         .controlSize(.large)
         .confirmationDialog("Stop erasing?", isPresented: $confirmingStop) {
@@ -134,16 +157,31 @@ private struct RunningView: View {
         } message: {
             Text("The drive will be left partly erased and won't be usable until you erase it again.")
         }
+        .sheet(isPresented: $showingLog) { EraseLogView(job: job) }
+    }
+
+    private var percentText: String {
+        // One decimal place, so very large drives still show movement.
+        job.fraction.formatted(.percent.precision(.fractionLength(job.fraction < 0.995 ? 1 : 0)))
+    }
+
+    private func writtenText(written: UInt64, total: UInt64) -> String {
+        var text = "\(EraseEstimate.bytes(written)) of \(EraseEstimate.bytes(total)) written"
+        if let speed = job.bytesPerSecond { text += " · \(EraseEstimate.speed(speed))" }
+        return text
     }
 }
 
 private struct ResultView: View {
     @Environment(AppModel.self) private var model
+    let job: EraseJob
     let symbol: String
     let color: Color
     let title: String
     let message: String
     let isSuccess: Bool
+
+    @State private var showingLog = false
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -154,15 +192,22 @@ private struct ResultView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(title).font(.headline)
                 Text(message).fixedSize(horizontal: false, vertical: true)
+                Text("Took \(EraseEstimate.clock(job.elapsed())).")
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
             }
         }
 
-        // After success the next step is Eject (below); this just starts over.
-        Button(isSuccess ? "Erase Another Drive" : "Start Over") {
-            model.finishJob()
+        HStack {
+            // After success the next step is Eject (below); this just starts over.
+            Button(isSuccess ? "Erase Another Drive" : "Start Over") {
+                model.finishJob()
+            }
+            .help("Go back to step 1 without ejecting")
+            Button("Show Log") { showingLog = true }
         }
         .controlSize(.large)
-        .help("Go back to step 1 without ejecting")
+        .sheet(isPresented: $showingLog) { EraseLogView(job: job) }
     }
 }
 

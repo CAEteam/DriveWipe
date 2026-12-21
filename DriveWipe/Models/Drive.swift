@@ -26,6 +26,8 @@ struct Drive: Identifiable, Equatable {
 
     let disk: DiskDescription
     var volumes: [Volume]
+    /// Assumed write speed, for time estimates before erasing.
+    var speedEstimate: WriteSpeedEstimate = .unknown
 
     var id: String { disk.bsdName }
     var fingerprint: DriveFingerprint { DriveFingerprint(disk) }

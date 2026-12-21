@@ -30,14 +30,19 @@ struct OptionsPane: View {
             Section {
                 Picker("Security", selection: $model.options.security) {
                     ForEach(EraseSecurity.allCases) { security in
-                        Text(security.title).tag(security)
+                        securityLabel(security).tag(security)
                     }
                 }
                 .pickerStyle(.radioGroup)
             } footer: {
-                Text(model.options.security.summary)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(model.options.security.summary)
+                    if let drive = model.confirmedDrive ?? model.selectedDrive {
+                        Text(estimateNote(for: drive))
+                    }
+                }
+                .font(.callout)
+                .foregroundStyle(.secondary)
             }
 
             Section {
@@ -53,5 +58,20 @@ struct OptionsPane: View {
         }
         .formStyle(.grouped)
         .disabled(model.isBusy)
+    }
+
+    /// "Zero Fill (1 pass)   About 28 hours"
+    private func securityLabel(_ security: EraseSecurity) -> Text {
+        guard let drive = model.confirmedDrive ?? model.selectedDrive else { return Text(security.title) }
+        let estimate = EraseEstimate.label(security, size: drive.disk.mediaSize, speed: drive.speedEstimate)
+        return Text(security.title) + Text("   " + estimate).foregroundStyle(.secondary)
+    }
+
+    private func estimateNote(for drive: Drive) -> String {
+        let speed = drive.speedEstimate
+        let basis = speed.isInformed
+            ? "Times assume about \(speed.speedText) for \(speed.basis)."
+            : "Times are a rough guess at about \(speed.speedText), because this drive doesn't report its type."
+        return basis + " The real speed shows once erasing starts."
     }
 }

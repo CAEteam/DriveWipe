@@ -12,6 +12,8 @@ final class DriveMonitor {
     @ObservationIgnored private var session: DASession?
     @ObservationIgnored private var disks: [String: DiskDescription] = [:]
     @ObservationIgnored private var protectedDisks: Set<String> = []
+    /// Speed guesses per device, looked up once in the I/O Registry.
+    @ObservationIgnored private var speedEstimates: [String: WriteSpeedEstimate] = [:]
 
     /// Starts (or restarts) watching. DiskArbitration reports every disk
     /// already attached as soon as the callbacks are registered.
@@ -89,6 +91,17 @@ final class DriveMonitor {
         rebuild()
     }
 
+    private func speedEstimate(for disk: DiskDescription) -> WriteSpeedEstimate {
+        let key = "\(disk.bsdName)|\(disk.devicePath ?? "")"
+        if let cached = speedEstimates[key] { return cached }
+        let estimate = WriteSpeedEstimate.assumed(
+            mediumType: DiskActivity.mediumType(bsdName: disk.bsdName),
+            usbLinkMbps: DiskActivity.usbLinkMbps(bsdName: disk.bsdName)
+        )
+        speedEstimates[key] = estimate
+        return estimate
+    }
+
     private func rebuild() {
         let all = Array(disks.values)
         var newDrives: [Drive] = []
@@ -100,7 +113,7 @@ final class DriveMonitor {
             let volumes: [Drive.Volume] = mounted
                 .sorted { $0.bsdName.localizedStandardCompare($1.bsdName) == .orderedAscending }
                 .map { Drive.Volume(name: $0.volumeName ?? "Untitled", url: $0.volumePath) }
-            newDrives.append(Drive(disk: whole, volumes: volumes))
+            newDrives.append(Drive(disk: whole, volumes: volumes, speedEstimate: speedEstimate(for: whole)))
         }
         newDrives.sort { $0.id.localizedStandardCompare($1.id) == .orderedAscending }
 
