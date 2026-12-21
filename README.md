@@ -26,10 +26,12 @@ Drive Wipe is a small, single-window Mac app with three steps, left to right:
 2. **Options:** choose a name, a format (ExFAT, APFS, Mac OS Extended or FAT32) and how thoroughly to erase.
 3. **Erase & Eject:** erase it, watch the progress, then eject it so it's safe to unplug.
 
+Each Security option shows how long it should take on the chosen drive. During an erase you see the elapsed time, how much has been written, the real write speed and the time left. **Show Log** lists every step and message, and each erase's log is also saved to `~/Library/Logs/Drive Wipe/`.
+
 ## Built to be hard to misuse
 
 - **Only external USB drives are ever listed.** Internal disks, the disk your Mac started from (even if it's on USB), disk images and APFS containers are never shown. If macOS doesn't say a disk is external and on USB, it's hidden.
-- **You confirm twice.** First choose the drive, then type its name before erasing.
+- **You confirm twice.** First choose the drive, then tick a box naming it before Erase is enabled.
 - **The drive is checked again right before each step,** so a drive that was swapped or renumbered is never erased.
 - **Your Mac stays awake** while erasing, and the app won't quit in the middle of an erase.
 
